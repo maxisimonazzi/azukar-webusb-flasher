@@ -26,11 +26,13 @@
 
 **Lattice iCE40 WebUSB Flasher & Mini IDE** es un mini entorno de desarrollo integrado (IDE), sintetizador y grabador WebUSB/WebSerial que se ejecuta **100% en el navegador web**. Permite editar código Verilog, realizar síntesis lógica y *Place & Route* con la suite de herramientas abiertas (Yosys y nextpnr-ice40 compilados a WebAssembly), programar la memoria Flash SPI o la SRAM de FPGAs Lattice iCE40 directamente por USB y monitorear la comunicación serie UART en tiempo real.
 
-Al ingresar por primera vez a la aplicación, se carga automáticamente un **starter puntual para cada placa seleccionada**: con solo enchufar la FPGA por USB, presionar **Compilar** y luego **Grabar**, la placa queda funcionando de inmediato con un ejemplo simple que maneja LEDs y transmite mensajes periódicos por UART para un rápido inicio. Siempre se puede volver al diseño inicial utilizando el botón **Reiniciar proyecto** de la barra de herramientas. La primera vez que se compila o graba se descargan los archivos necesarios a la cache del navegador (alrededor de 300MB), por lo que las siguientes veces la compilación y grabación es casi instantánea. No importa si reinicias la computadora o el navegador, la cache se mantiene y la aplicación sigue funcionando igual.
+El ícono de carpeta abre una **biblioteca de 25 ejemplos** para Azukar v2, que va de LEDs fijos y compuertas hasta UART, máquinas de estados, contador BCD, dos relojes y PLL. Cada ejemplo trae su `pins.pcf` listo para compilar. Alhambra II y EDU-CIAA-FPGA arrancan con un ejemplo inicial (contador en los LEDs y mensajes por UART). Con la placa enchufada por USB alcanza con **Compilar** y **Grabar**. La primera compilación descarga las herramientas a la caché del navegador (alrededor de 300 MB), así que las siguientes son casi instantáneas. Desde el panel **Usar sin conexión** también se puede bajar todo de una vez, con el progreso por grupo; después la aplicación compila y graba sin internet, aunque reinicies la computadora o el navegador.
+
+El proyecto no se guarda solo: vive en la pestaña del navegador. Para conservarlo se exporta en `.zip`, se guarda en una carpeta del disco o se comparte por link.
 
 El proyecto está diseñado con fines educativos y de laboratorio para la carrera de **Ingeniería Electrónica en la UTN-FRT**, orientado a simplificar radicalmente el flujo de trabajo en diseño digital: sin necesidad de instalar suites EDA pesadas, cadenas de compilación locales ni configuraciones complejas de drivers. Además, en muchos laboratorios universitarios e institucionales no se permite la instalación de ningún software (por restricciones de permisos de administrador o congelamiento de terminales), por lo que alternativas tradicionales como Apio, OSS CAD Suite o incluso entornos locales con Docker complican el uso cotidiano. Esta herramienta viene a solucionar directamente estas dificultades ofreciendo una experiencia inmediata y sin fricción desde el navegador.
 
-Proyecto funcionando en https://www.maxisimonazzi.com.ar/grabador-lattice-webusb/
+Proyecto funcionando en https://grabadorice40.maxisimonazzi.com.ar/
 
 ---
 
@@ -42,6 +44,7 @@ Proyecto funcionando en https://www.maxisimonazzi.com.ar/grabador-lattice-webusb
   - **Comprobación rápida sin compilar (`read_verilog` + `hierarchy -check`):** Valida la sintaxis, módulos faltantes y puertos en segundos sin tener que esperar el *Place & Route*.
   - **Validación inteligente de pines (`.pcf`):** Cruza en tiempo real las restricciones del archivo PCF contra los puertos del módulo *top*, alertando sobre puertos sin asignar, señales inexistentes o pines físicos duplicados antes de compilar.
   - **Explicaciones didácticas en lenguaje claro (`hints.ts`):** Traduce automáticamente los avisos y errores crípticos del sintetizador (latches inferidos, señales sin driver, identificadores implícitos, módulos no encontrados, etc.) a explicaciones sencillas con recomendaciones prácticas para corregirlos.
+  - **Vista dividida y pestañas:** Dos archivos lado a lado, pestañas que se reordenan arrastrando, renombrado con doble clic y tamaño de letra ajustable.
 
 - **⚙️ Síntesis, Place & Route y análisis en el navegador (WebAssembly / YoWASP):**
   - Cadena EDA completa ejecutada en el cliente con `@yowasp/yosys` y `@yowasp/nextpnr-ice40`.
@@ -50,19 +53,26 @@ Proyecto funcionando en https://www.maxisimonazzi.com.ar/grabador-lattice-webusb
   - **Cancelación instantánea:** Posibilidad de abortar compilaciones en curso reiniciando el Web Worker en tiempo real.
 
 - **🔌 Programación WebUSB de FPGAs (Canal A del FTDI FT2232H / MPSSE):**
-  - **Grabado en memoria Flash SPI:** Escritura rápida optimizada con MPSSE, borrado por bloques/chip y **verificación byte a byte** automática contra el bitstream físico.
+  - **Grabado en memoria Flash SPI:** Escritura rápida optimizada con MPSSE, borrado por bloques/chip y **verificación byte a byte** contra el bitstream. Con **Verificar al grabar** tildado, la flash se relee una sola vez después de cada grabado.
   - **Grabado directo en SRAM (volátil):** Programación ultrarrápida sin desgaste de Flash mediante bitbang por ADBUS2.
   - Control de líneas de estado y reset de hardware (`CRESET_B`, `CDONE`, `CS`).
-  - Lectura y volcado de memoria Flash a archivo binario o visor hexadecimal integrado.
+  - **Herramientas avanzadas por pestañas:** Flash SPI (grabar un `.bin` externo, leer y volcar, verificar, borrar), SRAM, EEPROM del FTDI, utilidades EDA y archivos.
+  - Lectura y volcado de la memoria Flash y de la EEPROM del FT2232H a archivo binario, Intel HEX o visor hexadecimal integrado.
 
 - **📡 Monitor Serie UART integrado (WebSerial / Canal B del FTDI FT2232H):**
   - Terminal serie integrada a 115200 baudios (8N1).
   - Vistas configurables: texto con marca de tiempo, visor hexadecimal, y **graficador en tiempo real** de señales numéricas.
   - Envío interactivo de comandos con búfer de historial (↑/↓) y exportación de logs.
 
+- **🖥️ Interfaz:**
+  - Barra de herramientas al estilo de un IDE: revisar, compilar (el mismo botón cancela), grabar en flash o SRAM, reset, conectar y desconectar.
+  - Avisos flotantes de progreso, éxito y error que no mueven el editor.
+  - Tema claro u oscuro, ocho paletas de color, español e inglés, Ayuda y **Acerca de**.
+
 - **🧰 Herramientas de productividad y utilidades:**
-  - **Laboratorios de arranque (Starters):** Proyectos base adaptados automáticamente a cada placa con parpadeo de LEDs y mensajes serie.
-  - **Gestor multiproyecto integrado:** Creación, edición, renombramiento, eliminación y cambio rápido entre múltiples proyectos guardados en el navegador.
+  - **Biblioteca de 25 ejemplos con buscador:** De valores fijos y compuertas a contadores, PWM, antirrebote, máquinas de estados, UART, contador BCD, dos relojes (12 y 100 MHz) y PLL.
+  - **Abrir proyecto:** Un ejemplo, uno o varios archivos (también un `.zip` exportado), una carpeta del disco o un proyecto en blanco.
+  - **Placas personalizadas:** Alta, ayuda con el pinout y borrado con confirmación.
   - **Asistente de PLL (`icepll`):** Cálculo automatizado de divisores e instanciación del módulo `SB_PLL40_*` en Verilog.
   - **Reemplazo rápido de BRAM (`icebram`):** Actualización instantánea del contenido de tablas ROM dentro del bitstream en menos de un segundo sin necesidad de volver a sintetizar.
   - **Descarga de artefactos intermedios:** Descarga directa de `.bin`, `.asc`, `.json` y `.pnr`.
@@ -72,8 +82,8 @@ Proyecto funcionando en https://www.maxisimonazzi.com.ar/grabador-lattice-webusb
 
 - **🔒 Privacidad y funcionamiento offline:**
   - El código Verilog nunca abandona la máquina del usuario; el servidor sólo entrega archivos estáticos.
-  - *Service Worker* integrado que almacena en caché los binarios WASM para permitir el trabajo continuo sin conexión a internet.
-  - Almacenamiento local automático de proyectos, pestañas y configuraciones en `localStorage`.
+  - Panel **Usar sin conexión**: descarga el compilador, las herramientas iCE40 y la aplicación completa, muestra el progreso por grupo y permite borrar todo lo descargado.
+  - En el navegador sólo quedan las preferencias (idioma, tema, paleta, tamaño de letra, opciones de revisión y de la UART) y las placas personalizadas. El proyecto se conserva exportándolo, guardándolo en una carpeta o compartiéndolo por link.
 
 ---
 
@@ -85,9 +95,9 @@ Por defecto vienen cargada 3 placas como ejemplo:
 
 | Placa | FPGA | Encapsulado | Chip USB / Interfaz | Archivos de Perfil |
 | :--- | :--- | :--- | :--- | :--- |
-| **Azukar v2** | Lattice iCE40-HX4K | TQFP-144 | FTDI FT2232H (MPSSE + UART) | [`boards/azukar-v2/`](boards/azukar-v2/) |
-| **Alhambra II** | Lattice iCE40-HX4K | TQFP-144 | FTDI FT2232H (MPSSE + UART) | [`boards/alhambra-ii/`](boards/alhambra-ii/) |
-| **EDU-CIAA-FPGA** | Lattice iCE40-HX4K | TQFP-144 | FTDI FT2232H (MPSSE + UART) | [`boards/edu-ciaa-fpga/`](boards/edu-ciaa-fpga/) |
+| **Azukar v2** | Lattice iCE40-HX4K | TQFP-144 | FTDI FT2232H (MPSSE + UART) | [`web/src/programmer/boards/azukar-v2/`](web/src/programmer/boards/azukar-v2/) |
+| **Alhambra II** | Lattice iCE40-HX4K | TQFP-144 | FTDI FT2232H (MPSSE + UART) | [`web/src/programmer/boards/alhambra-ii/`](web/src/programmer/boards/alhambra-ii/) |
+| **EDU-CIAA-FPGA** | Lattice iCE40-HX4K | TQFP-144 | FTDI FT2232H (MPSSE + UART) | [`web/src/programmer/boards/edu-ciaa-fpga/`](web/src/programmer/boards/edu-ciaa-fpga/) |
 | **Placas personalizadas** | iCE40 (LP/HX/UP) | *Cualquiera* | FTDI FT2232H / compatible | *Configurable desde la UI* |
 
 > [!NOTE]
@@ -107,56 +117,93 @@ Por defecto vienen cargada 3 placas como ejemplo:
 
 ## 🚀 Instalación y ejecución
 
-Podes usar la aplicacion directamente en tu navegador desde este enlace: https://www.maxisimonazzi.com.ar/grabador-lattice-webusb/. Si optas por hospedar tu propia instancia de la aplicacion o si queres probarla para integrarla en tu aplicacion, podes hacerlo facilmente.
+Podes usar la aplicacion directamente en tu navegador desde este enlace: https://grabadorice40.maxisimonazzi.com.ar/. Si optas por hospedar tu propia instancia de la aplicacion o si queres probarla para integrarla en tu aplicacion, podes hacerlo facilmente.
 
 ### Requisitos previos
 
 - Navegador compatible con **WebUSB** y **WebSerial**: **Google Chrome** o **Microsoft Edge** (versión 89 o superior).
-- [Docker](https://www.docker.com/) y [Docker Compose v2](https://docs.docker.com/compose/).
+- Para correrlo en tu PC: [Node.js](https://nodejs.org/) 22 o superior.
+- Para servirlo como en producción: [Docker](https://www.docker.com/) con [Docker Compose v2](https://docs.docker.com/compose/).
 
-### 💻 Ejecución local (Windows / Linux / macOS)
+### 💻 Ejecución local
 
-1. Clonar el repositorio y acceder a la carpeta del proyecto:
-   ```bash
-   git clone https://github.com/maxisimonazzi/azukar-webusb-flasher.git
-   cd azukar-webusb-flasher
-   ```
-
-2. Crear el archivo de variables de entorno:
-   ```bash
-   # En Windows (CMD / PowerShell):
-   copy .env.example .env
-
-   # En Linux / macOS:
-   cp .env.example .env
-   ```
-
-3. Construir e iniciar el contenedor:
-   ```bash
-   docker compose up --build -d
-   ```
-
-4. Abrir en el navegador: [http://localhost:9090](http://localhost:9090)
+```bash
+git clone https://github.com/maxisimonazzi/azukar-webusb-flasher.git
+cd azukar-webusb-flasher/web
+npm install
+npm run dev        # http://127.0.0.1:5173
+```
 
 > [!TIP]
-> En entornos locales (`localhost`), los navegadores permiten el uso de WebUSB y WebSerial sobre HTTP sin restricciones de seguridad.
+> En `localhost`, los navegadores permiten WebUSB y WebSerial sobre HTTP.
 
-### 🌐 Despliegue en VPS / Servidor con HTTPS
+El modo dev no registra el service worker, así que el panel **Usar sin conexión** aparece apagado. Para probarlo, compilá y serví el build: `npm run build` y después `npm run preview` (http://127.0.0.1:4173). `dist/` sale completo, con YoWASP adentro: es lo mismo que sirve nginx en producción.
 
-WebUSB y WebSerial requieren un contexto seguro (**HTTPS**) cuando la aplicación se sirve desde un dominio o IP remota. Para desplegar en un servidor junto al proxy inverso Caddy:
+Pruebas:
 
-1. Crear la red compartida y levantar el proxy de borde:
+```bash
+npm test                          # pruebas unitarias e invariantes del standalone
+npm run typecheck                 # vue-tsc
+npm run test:programmer:examples  # compila los 25 ejemplos con YoWASP en Node
+```
+
+### 🐳 Con Docker, igual que en el VPS
+
+Desde la raíz del repo:
+
+```bash
+cp .env.example .env            # en Windows: copy .env.example .env
+docker compose up -d --build    # http://127.0.0.1:8083
+```
+
+[`web/Dockerfile`](web/Dockerfile) compila la app con Node y copia `dist/` a la imagen oficial de nginx. El contenedor escucha solo en `127.0.0.1`.
+
+### 🌐 Despliegue en el VPS, detrás de Caddy
+
+Fuera de `localhost`, WebUSB y WebSerial piden **HTTPS**. En el VPS lo pone el Caddy central: la app no publica nada hacia Internet, solo su nginx en un puerto de `127.0.0.1`. Vive en la raíz de su propio subdominio, así que `BASE_PATH` queda vacío. El subdominio tiene que resolver a la IP del VPS (en Cloudflare, un CNAME al dominio raíz en modo *DNS only*) para que Caddy pida el certificado.
+
+1. Clonar y levantar, con el puerto en `.env`:
    ```bash
-   docker network create edge
-   (cd deploy/edge && docker compose up -d)
+   git clone https://github.com/maxisimonazzi/azukar-webusb-flasher.git grabador-lattice
+   cd grabador-lattice
+   cp .env.example .env    # WEB_PORT=8083
+   docker compose up -d --build
+   curl -I http://127.0.0.1:8083/
    ```
 
-2. Configurar el prefijo de ruta en `.env` (ej. `BASE_PATH=/grabador-lattice-webusb`):
-   ```bash
-   docker compose -f docker-compose.yml -f docker-compose.edge.yml up --build -d
+2. En el Caddyfile, un bloque para el subdominio:
+   ```caddyfile
+   grabadorice40.maxisimonazzi.com.ar {
+   	import seguridad
+   	import registro
+   	encode zstd gzip
+   	reverse_proxy 127.0.0.1:8083
+   }
    ```
 
-Dentro del caddyfile hay que configurar segun el dominio que quieras usar.
+Para servirlo bajo un prefijo de otro dominio, poné el prefijo en `BASE_PATH` (por ejemplo `/grabador`) y, dentro del bloque de ese dominio, `redir /grabador /grabador/ permanent` y `handle_path /grabador/* { reverse_proxy 127.0.0.1:8083 }`. Caddy recorta el prefijo y nginx sigue sirviendo desde la raíz.
+
+Para actualizar: `git pull` y `docker compose up -d --build`.
+
+---
+
+## 🔄 Sincronizar con Azukar Toolbox
+
+Este grabador se integró en Azukar Toolbox como el **Programador**, y ahí siguió creciendo. Esta versión es la del Toolbox: la carpeta [`web/src/programmer/`](web/src/programmer/) es una copia de `frontend/src/programmer/` y alrededor hay un shell chico que la hace andar sola.
+
+- **Lo que se copia tal cual:** toda la carpeta, menos `integration.test.ts`, que prueba cosas del Toolbox. Su equivalente acá es [`web/src/standalone.test.ts`](web/src/standalone.test.ts).
+- **Los dos archivos adaptados dentro de la copia:**
+  - `lib/offline.ts`: el scope y el service worker salen de `import.meta.env.BASE_URL` en lugar de `/programmer/`, y las cachés usan el prefijo `lattice-`.
+  - `fpga/yowaspWorker.ts`: las URLs de YoWASP salen de `BASE_URL`.
+- **Lo que el programador importa de afuera:** [`web/src/components/ui/buttonStyles.ts`](web/src/components/ui/buttonStyles.ts), [`web/src/prefs/theme.ts`](web/src/prefs/theme.ts), [`web/src/i18n/index.ts`](web/src/i18n/index.ts) y [`web/src/playground/starter.ts`](web/src/playground/starter.ts) (solo un tipo).
+- **El shell:** [`App.vue`](web/src/App.vue), [`AppHeader.vue`](web/src/components/AppHeader.vue), [`style.css`](web/src/style.css), [`public/sw.js`](web/public/sw.js) y el plugin del manifiesto offline en [`vite.config.ts`](web/vite.config.ts). Los textos propios del standalone pisan los del programador desde [`web/src/i18n/locales/`](web/src/i18n/locales/).
+
+Para traer una versión nueva:
+
+1. Reemplazar `web/src/programmer/` con `frontend/src/programmer/` del Toolbox, sin `integration.test.ts`, con finales de línea LF.
+2. Volver a aplicar las adaptaciones de `lib/offline.ts` y `fpga/yowaspWorker.ts`.
+3. Si en el Toolbox cambiaron `frontend/public/programmer/sw.js` o el plugin `programmerOfflineManifestPlugin` de su `vite.config.ts`, pasar esos cambios a `web/public/sw.js` y `web/vite.config.ts`.
+4. Correr `npm test`, `npm run typecheck` y `npm run build`. `standalone.test.ts` avisa si el programador importa algo de afuera que no tiene shim, si una traducción del shell apunta a una clave que ya no existe o si las versiones de caché no coinciden.
 
 ---
 
@@ -196,14 +243,14 @@ El detalle completo de licencias y créditos de terceros se encuentra en [ATTRIB
 - [X] La verificación pasó de comparar los primeros 256 bytes a comparar el bitstream entero, que ahora cuesta menos de un segundo.
 - [X] Cada tarea reporta cuánto tardó y a qué velocidad.
 - [ ] Tiempos de SRAM. Ya se bajo hasta 2,6s y el techo está medido: es WebUSB. Para bajarlo hay que encontrar cómo sacarle más throughput de escritura a Chrome, o aceptar el peaje del navegador.
-- [ ] Una galería de ejemplos listos para abrir, además del laboratorio de cada placa o el starter basico.
+- [X] Una galería de ejemplos listos para abrir: la biblioteca de 25 ejemplos de **Abrir proyecto → Ejemplos**.
 - [ ] Los PCF ya son un archivo del proyecto, con chequeo contra los puertos del top y autocompletado de pines, pero se siguen editando a mano: falta poder definirlos de forma visual, en tabla aunque estoy evaluando si eso no rompe el flujo normal de trabajo.
 - [ ] iceunpack e icemulti. Son las dos herramientas de IceStorm que todavía no están: volver del bitstream para atrás, e imágenes multiboot.
 - [ ] Un gemelo digital virtual. Agradecimiento especial a @lmcapacho, la idea es suya, me encanta, y sus avances me parecen maravillosos. No se me había ocurrido y me quiero sentar a pensarla para compartirla con mis alumnos que usan Azukar.
 
 ## Agradezco feedback
 
-Si pueden y tienen ganas, ingresen a https://www.maxisimonazzi.com.ar/grabador-lattice-webusb/, se abre y ya está, no hay que instalar nada. Con la primera compilada o grabada se descarga la toolchain y queda en cache para futuros usos. Me encantaría que la prueben y me den feedback:
+Si pueden y tienen ganas, ingresen a https://grabadorice40.maxisimonazzi.com.ar/, se abre y ya está, no hay que instalar nada. Con la primera compilada o grabada se descarga la toolchain y queda en cache para futuros usos. Me encantaría que la prueben y me den feedback:
 
 - ¿Les resulta útil? ¿Le ven sentido para dar clase o para prototipar rápido?
 - ¿Qué le sobra? Hay cosas que puse porque las necesitaba yo y capaz molestan.
@@ -231,11 +278,13 @@ Este software es un desarrollo independiente para herramientas de hardware libre
 
 **Lattice iCE40 WebUSB Flasher & Mini IDE** is a mini integrated development environment (IDE), synthesizer, and WebUSB/WebSerial flasher that runs **100% in the web browser**. It allows you to edit Verilog code, perform logic synthesis and *Place & Route* with the open-source toolchain (Yosys and nextpnr-ice40 compiled to WebAssembly), program the SPI Flash memory or SRAM of Lattice iCE40 FPGAs directly via USB, and monitor UART serial communication in real time.
 
-When opening the application for the first time, a **tailored starter project is automatically loaded for each selected board**: simply by plugging in the FPGA via USB, clicking **Compile**, and then **Program**, the board immediately runs a simple example that drives LEDs and sends periodic UART messages for a quick start. You can always revert to the starter design using the **Reset Project** button in the toolbar. The first time you compile or program, the required files are downloaded to the browser cache (around 300MB), making subsequent compilations and flashing almost instantaneous. Even if you restart your computer or browser, the cache is preserved and the application continues to work seamlessly.
+The folder icon opens a **library of 25 examples** for Azukar v2, from fixed LEDs and logic gates to UART, state machines, a BCD counter, two clocks and a PLL. Each example comes with its `pins.pcf`, ready to compile. Alhambra II and EDU-CIAA-FPGA start with an initial example (a counter on the LEDs and UART messages). With the board plugged in over USB, just click **Compile** and then **Program**. The first compile downloads the tools to the browser cache (around 300 MB), so later builds are almost instantaneous. The **Use offline** panel can also download everything at once, with progress per group; after that the app compiles and flashes without internet, even after restarting your computer or browser.
+
+The project is not saved automatically: it lives in the browser tab. To keep it, export it as a `.zip`, save it to a folder on disk, or share it as a link.
 
 The project is designed for educational and laboratory purposes for the **Electronic Engineering degree at UTN-FRT**, aimed at radically simplifying the digital design workflow: without the need to install heavy EDA suites, local build chains, or complex driver configurations. Furthermore, in many university and institutional computer labs, installing software is strictly prohibited (due to lack of administrative privileges or disk freeze policies), making traditional alternatives such as Apio, OSS CAD Suite, or even local Docker setups difficult or impractical to use. This tool directly overcomes these hurdles by providing an instant, friction-free experience straight from the browser.
 
-Live project running at https://www.maxisimonazzi.com.ar/grabador-lattice-webusb/
+Live project running at https://grabadorice40.maxisimonazzi.com.ar/
 
 ---
 
@@ -247,6 +296,7 @@ Live project running at https://www.maxisimonazzi.com.ar/grabador-lattice-webusb
   - **Quick check without compiling (`read_verilog` + `hierarchy -check`):** Validates syntax, missing module instances, and port connections in seconds without waiting for *Place & Route*.
   - **Smart pin validation (`.pcf`):** Cross-checks PCF file constraints in real time against the *top* module's ports, warning about unassigned ports, non-existent signals, or duplicate physical pins before compiling.
   - **Educational explanations in plain language (`hints.ts`):** Automatically translates cryptic synthesis warnings and errors (inferred latches, undriven signals, implicit identifiers, missing modules, etc.) into clear explanations with actionable tips to fix them.
+  - **Split view and tabs:** Two files side by side, tabs you reorder by dragging, double-click to rename, and an adjustable font size.
 
 - **⚙️ In-Browser Synthesis, Place & Route, and Analysis (WebAssembly / YoWASP):**
   - Complete EDA toolchain executed on the client side with `@yowasp/yosys` and `@yowasp/nextpnr-ice40`.
@@ -255,19 +305,26 @@ Live project running at https://www.maxisimonazzi.com.ar/grabador-lattice-webusb
   - **Instant cancellation:** Ability to abort running synthesis jobs by recreating the Web Worker in real time.
 
 - **🔌 WebUSB FPGA Programming (FTDI FT2232H Channel A / MPSSE):**
-  - **SPI Flash memory programming:** Fast write optimized with MPSSE, block/chip erase, and automatic **byte-by-byte hardware verification** against the physical bitstream.
+  - **SPI Flash memory programming:** Fast write optimized with MPSSE, block/chip erase, and **byte-by-byte verification** against the bitstream. With **Verify after flashing** checked, the flash is read back once after each write.
   - **Direct SRAM programming (volatile):** Ultra-fast programming without Flash wear via bitbang over ADBUS2.
   - Status lines and hardware reset control (`CRESET_B`, `CDONE`, `CS`).
-  - Read and dump Flash memory to a binary file or integrated hexadecimal viewer.
+  - **Tabbed advanced tools:** SPI Flash (program an external `.bin`, read and dump, verify, erase), SRAM, FTDI EEPROM, EDA utilities, and files.
+  - Read and dump the Flash memory and the FT2232H EEPROM to a binary file, Intel HEX, or the integrated hexadecimal viewer.
 
 - **📡 Integrated UART Serial Monitor (WebSerial / FTDI FT2232H Channel B):**
   - Integrated serial terminal at 115200 baud (8N1).
   - Configurable views: timestamped text, hexadecimal viewer, and **real-time plotting** of numerical signals.
   - Command sender with interactive history buffer (↑/↓) and log export.
 
+- **🖥️ Interface:**
+  - IDE-style toolbar: check, compile (the same button cancels), program flash or SRAM, reset, connect and disconnect.
+  - Floating progress, success and error notices that never push the editor around.
+  - Light or dark theme, eight color palettes, Spanish and English, Help and **About**.
+
 - **🧰 Productivity Tools and Utilities:**
-  - **Starter Labs:** Pre-configured starter designs tailored for each board with LED blinking and serial messages.
-  - **Integrated Multi-Project Manager:** Create, edit, rename, delete, and switch quickly between multiple projects saved in the browser.
+  - **Searchable library of 25 examples:** From fixed values and logic gates to counters, PWM, debouncing, state machines, UART, a BCD counter, two clocks (12 and 100 MHz), and a PLL.
+  - **Open project:** An example, one or more files (including an exported `.zip`), a folder on disk, or a blank project.
+  - **Custom boards:** Add one, open its pinout help, and delete it with confirmation.
   - **PLL Assistant (`icepll`):** Automated divisor calculation and instantiation of the `SB_PLL40_*` Verilog module.
   - **Fast BRAM replacement (`icebram`):** Instant update of ROM table contents inside the bitstream in under a second without resynthesizing.
   - **Intermediate artifact download:** Direct download of `.bin`, `.asc`, `.json`, and `.pnr`.
@@ -277,8 +334,8 @@ Live project running at https://www.maxisimonazzi.com.ar/grabador-lattice-webusb
 
 - **🔒 Privacy and Offline Operation:**
   - Verilog code never leaves the user's computer; the server only serves static files.
-  - Integrated *Service Worker* that caches WASM binaries to allow continuous work without an internet connection.
-  - Automatic local storage of projects, tabs, and settings in `localStorage`.
+  - **Use offline** panel: downloads the compiler, the iCE40 tools, and the whole app, shows progress per group, and can clear everything it downloaded.
+  - The browser only keeps preferences (language, theme, palette, font size, check and UART options) and custom boards. Keep a project by exporting it, saving it to a folder, or sharing it as a link.
 
 ---
 
@@ -290,9 +347,9 @@ By default, 3 boards are pre-configured as examples:
 
 | Board | FPGA | Package | USB Chip / Interface | Profile Files |
 | :--- | :--- | :--- | :--- | :--- |
-| **Azukar v2** | Lattice iCE40-HX4K | TQFP-144 | FTDI FT2232H (MPSSE + UART) | [`boards/azukar-v2/`](boards/azukar-v2/) |
-| **Alhambra II** | Lattice iCE40-HX4K | TQFP-144 | FTDI FT2232H (MPSSE + UART) | [`boards/alhambra-ii/`](boards/alhambra-ii/) |
-| **EDU-CIAA-FPGA** | Lattice iCE40-HX4K | TQFP-144 | FTDI FT2232H (MPSSE + UART) | [`boards/edu-ciaa-fpga/`](boards/edu-ciaa-fpga/) |
+| **Azukar v2** | Lattice iCE40-HX4K | TQFP-144 | FTDI FT2232H (MPSSE + UART) | [`web/src/programmer/boards/azukar-v2/`](web/src/programmer/boards/azukar-v2/) |
+| **Alhambra II** | Lattice iCE40-HX4K | TQFP-144 | FTDI FT2232H (MPSSE + UART) | [`web/src/programmer/boards/alhambra-ii/`](web/src/programmer/boards/alhambra-ii/) |
+| **EDU-CIAA-FPGA** | Lattice iCE40-HX4K | TQFP-144 | FTDI FT2232H (MPSSE + UART) | [`web/src/programmer/boards/edu-ciaa-fpga/`](web/src/programmer/boards/edu-ciaa-fpga/) |
 | **Custom Boards** | iCE40 (LP/HX/UP) | *Any* | FTDI FT2232H / compatible | *Configurable from the UI* |
 
 > [!NOTE]
@@ -312,56 +369,85 @@ By default, 3 boards are pre-configured as examples:
 
 ## 🚀 Installation and Deployment
 
-You can use the application directly in your browser at this link: https://www.maxisimonazzi.com.ar/grabador-lattice-webusb/. If you choose to host your own instance or test it for integration into your app, you can easily do so.
+You can use the application directly in your browser at this link: https://grabadorice40.maxisimonazzi.com.ar/. If you choose to host your own instance or test it for integration into your app, you can easily do so.
 
 ### Prerequisites
 
 - Browser compatible with **WebUSB** and **WebSerial**: **Google Chrome** or **Microsoft Edge** (version 89 or higher).
-- [Docker](https://www.docker.com/) and [Docker Compose v2](https://docs.docker.com/compose/).
+- To run it on your machine: [Node.js](https://nodejs.org/) 22 or newer.
+- To serve it as in production: [Docker](https://www.docker.com/) with [Docker Compose v2](https://docs.docker.com/compose/).
 
-### 💻 Local Execution (Windows / Linux / macOS)
+### 💻 Local Execution
 
-1. Clone the repository and navigate to the project directory:
-   ```bash
-   git clone https://github.com/maxisimonazzi/azukar-webusb-flasher.git
-   cd azukar-webusb-flasher
-   ```
-
-2. Create the environment configuration file:
-   ```bash
-   # On Windows (CMD / PowerShell):
-   copy .env.example .env
-
-   # On Linux / macOS:
-   cp .env.example .env
-   ```
-
-3. Build and start the container:
-   ```bash
-   docker compose up --build -d
-   ```
-
-4. Open in browser: [http://localhost:9090](http://localhost:9090)
+```bash
+git clone https://github.com/maxisimonazzi/azukar-webusb-flasher.git
+cd azukar-webusb-flasher/web
+npm install
+npm run dev        # http://127.0.0.1:5173
+```
 
 > [!TIP]
-> In local environments (`localhost`), browsers allow the use of WebUSB and WebSerial over HTTP without security restrictions.
+> On `localhost`, browsers allow WebUSB and WebSerial over HTTP.
 
-### 🌐 VPS / Production Server Deployment with HTTPS
+Dev mode does not register the service worker, so the **Use offline** panel shows as off. To try it, build and serve the bundle: `npm run build`, then `npm run preview` (http://127.0.0.1:4173). `dist/` comes out complete, YoWASP included: it is exactly what nginx serves in production.
 
-WebUSB and WebSerial require a secure context (**HTTPS**) when the application is served from a remote domain or IP. To deploy on a server behind the Caddy reverse proxy:
+Tests:
 
-1. Create the shared network and launch the edge proxy:
+```bash
+npm test                          # unit tests and standalone invariants
+npm run typecheck                 # vue-tsc
+npm run test:programmer:examples  # compiles the 25 examples with YoWASP in Node
+```
+
+### 🐳 With Docker, as on the VPS
+
+From the repository root:
+
+```bash
+cp .env.example .env            # on Windows: copy .env.example .env
+docker compose up -d --build    # http://127.0.0.1:8083
+```
+
+[`web/Dockerfile`](web/Dockerfile) builds the app with Node and copies `dist/` into the official nginx image. The container listens on `127.0.0.1` only.
+
+### 🌐 VPS Deployment behind Caddy
+
+Outside `localhost`, WebUSB and WebSerial require **HTTPS**. On the VPS the central Caddy provides it: the app publishes nothing to the Internet, only its nginx on a `127.0.0.1` port. It lives at the root of its own subdomain, so `BASE_PATH` stays empty. The subdomain must resolve to the VPS IP (on Cloudflare, a CNAME to the root domain set to *DNS only*) so Caddy can get the certificate.
+
+1. Clone and start it, with the port in `.env`:
    ```bash
-   docker network create edge
-   (cd deploy/edge && docker compose up -d)
+   git clone https://github.com/maxisimonazzi/azukar-webusb-flasher.git grabador-lattice
+   cd grabador-lattice
+   cp .env.example .env    # WEB_PORT=8083
+   docker compose up -d --build
+   curl -I http://127.0.0.1:8083/
    ```
 
-2. Configure the route prefix in `.env` (e.g. `BASE_PATH=/grabador-lattice-webusb`):
-   ```bash
-   docker compose -f docker-compose.yml -f docker-compose.edge.yml up --build -d
+2. In the Caddyfile, a block for the subdomain:
+   ```caddyfile
+   grabadorice40.maxisimonazzi.com.ar {
+   	import seguridad
+   	import registro
+   	encode zstd gzip
+   	reverse_proxy 127.0.0.1:8083
+   }
    ```
 
-Inside the Caddyfile, adjust the configuration according to the domain you want to use.
+To serve it under a prefix of another domain, set the prefix in `BASE_PATH` (for example `/grabador`) and, inside that domain's block, add `redir /grabador /grabador/ permanent` and `handle_path /grabador/* { reverse_proxy 127.0.0.1:8083 }`. Caddy strips the prefix and nginx keeps serving from the root.
+
+To update: `git pull`, then `docker compose up -d --build`.
+
+---
+
+## 🔄 Syncing with Azukar Toolbox
+
+This flasher was folded into Azukar Toolbox as the **Programmer** and kept growing there. This version is the Toolbox one: [`web/src/programmer/`](web/src/programmer/) is a copy of `frontend/src/programmer/`, wrapped in a small shell that runs it on its own.
+
+- **Copied as is:** the whole folder except `integration.test.ts`, which tests Toolbox-specific wiring. Its counterpart here is [`web/src/standalone.test.ts`](web/src/standalone.test.ts).
+- **The two adapted files inside the copy:** `lib/offline.ts` (scope and service worker come from `import.meta.env.BASE_URL` instead of `/programmer/`, caches use the `lattice-` prefix) and `fpga/yowaspWorker.ts` (YoWASP URLs come from `BASE_URL`).- **What the programmer imports from outside:** `web/src/components/ui/buttonStyles.ts`, `web/src/prefs/theme.ts`, `web/src/i18n/index.ts`, and `web/src/playground/starter.ts` (a type only).
+- **The shell:** `App.vue`, `components/AppHeader.vue`, `style.css`, `public/sw.js`, and the offline manifest plugin in `vite.config.ts`. Standalone wording overrides the programmer's strings from `web/src/i18n/locales/`.
+
+To bring in a new version, replace `web/src/programmer/` with the Toolbox folder (without `integration.test.ts`, LF line endings), re-apply the two adaptations, port any change to the Toolbox `frontend/public/programmer/sw.js` or its `programmerOfflineManifestPlugin`, and run `npm test`, `npm run typecheck`, and `npm run build`.
 
 ---
 
@@ -401,14 +487,14 @@ Full details of third-party licenses and credits can be found in [ATTRIBUTIONS.m
 - [X] Verification now compares the entire bitstream instead of just the first 256 bytes, taking under a second.
 - [X] Every long task reports elapsed time and throughput.
 - [ ] SRAM flashing times. It has already been reduced to 2.6s and the bottleneck is known: it is WebUSB. To lower it further, we need to find how to get higher write throughput out of Chrome, or accept the browser overhead.
-- [ ] A ready-to-open examples gallery, beyond each board's starter lab or basic starter.
+- [X] A ready-to-open examples gallery: the 25-example library under **Open project → Examples**.
 - [ ] PCFs are already project files with top module port checking and pin autocomplete, but are still edited manually: a visual table-based pin editor is missing (though evaluating if this would break the natural workflow).
 - [ ] `iceunpack` and `icemulti`. The two IceStorm tools not yet integrated: bitstream reversal and multiboot images.
 - [ ] A virtual digital twin. Special thanks to @lmcapacho; the idea is theirs, I love it, and their progress is amazing. I hadn't thought of it and want to explore it to share with my students using Azukar.
 
 ## Feedback Welcome
 
-If you'd like to test it out, visit https://www.maxisimonazzi.com.ar/grabador-lattice-webusb/ — just open it and go, nothing to install. The toolchain downloads on the first compile or flash and stays cached for future use. I'd love for you to try it and give feedback:
+If you'd like to test it out, visit https://grabadorice40.maxisimonazzi.com.ar/ — just open it and go, nothing to install. The toolchain downloads on the first compile or flash and stays cached for future use. I'd love for you to try it and give feedback:
 
 - Is it useful to you? Does it make sense for teaching or rapid prototyping?
 - What is unnecessary? There are things I added for my own needs that might get in the way.

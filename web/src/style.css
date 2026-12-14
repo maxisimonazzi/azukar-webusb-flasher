@@ -1,167 +1,112 @@
-@import 'tailwindcss';
-@import '@fontsource/inter/400.css';
-@import '@fontsource/inter/500.css';
-@import '@fontsource/inter/600.css';
-@import '@fontsource/inter/700.css';
+@import 'tailwindcss' source(none);
+
+/* Fuentes OFL autoalojadas (ver public/fonts/OFL-*.txt y public/THIRD_PARTY_NOTICES.md). */
+@import '@fontsource/ibm-plex-sans/400.css';
+@import '@fontsource/ibm-plex-sans/500.css';
+@import '@fontsource/ibm-plex-sans/600.css';
+@import '@fontsource/ibm-plex-sans/700.css';
 @import '@fontsource/jetbrains-mono/400.css';
 @import '@fontsource/jetbrains-mono/500.css';
 @import '@fontsource/jetbrains-mono/600.css';
 @import '@fontsource/jetbrains-mono/700.css';
 
+@source '../index.html';
+@source './**/*.{vue,js,ts}';
+
 @custom-variant dark (&:where(.dark, .dark *));
 
 /*
-  --hue pinta fondos, bordes, primario y keywords. Ámbar (62) es la
-  paleta original: L/C quedan fijos; success / error / info no rotan.
+  Tokens de Azukar Toolbox, copiados de frontend/src/style.css para que el
+  programador se vea igual que en el Toolbox. La paleta "sandbox" son estos
+  mismos tokens; las demás los pisan más abajo con data-programmer-palette.
+  Light = papel técnico + primario aqua-teal + acento dorado ENIG.
+  Dark  = pizarra profunda + aqua-teal brillante + dorado ENIG.
 */
 :root {
   color-scheme: light;
-  --hue: 62;
 
-  /* Claros: el techo es oklch(0.97 0.012 …). Nada de blanco 0.99 que quema. */
-  --bg: oklch(0.94 0.014 calc(var(--hue) + 13));
-  --surface: oklch(0.97 0.012 calc(var(--hue) + 13));
-  --surface-2: oklch(0.93 0.015 calc(var(--hue) + 13));
-  --surface-3: oklch(0.89 0.018 calc(var(--hue) + 8));
-  --panel: oklch(0.97 0.012 calc(var(--hue) + 13));
-  --border: oklch(0.84 0.022 calc(var(--hue) + 8));
-  --border-strong: oklch(0.76 0.03 calc(var(--hue) + 3));
-  --fg: oklch(0.24 0.03 calc(var(--hue) - 7));
-  --muted: oklch(0.45 0.025 calc(var(--hue) - 7));
-  --subtle: oklch(0.52 0.02 calc(var(--hue) - 2));
-  --primary: oklch(0.52 0.1 calc(var(--hue) - 7));
-  --primary-bright: oklch(0.58 0.11 calc(var(--hue) - 10));
-  --primary-fg: oklch(0.97 0.012 calc(var(--hue) + 13));
-  --accent: oklch(0.52 0.1 calc(var(--hue) - 7));
-  --accent-soft: oklch(0.91 0.03 calc(var(--hue) + 13));
-  --success: oklch(0.52 0.11 150);
-  --warning: oklch(0.7 0.14 70);
-  --error: oklch(0.55 0.18 25);
-  --info: oklch(0.5 0.06 250);
-  --ring: oklch(0.58 0.11 calc(var(--hue) - 10));
-  --radius: 0.625rem;
+  --bg: oklch(0.985 0.004 100);
+  --surface: oklch(1 0 0);
+  --surface-2: oklch(0.962 0.006 100);
+  --surface-3: oklch(0.925 0.009 100);
+  --panel: oklch(1 0 0);
+  --border: oklch(0.88 0.009 195);
+  --border-strong: oklch(0.7 0.014 195);
+  --fg: oklch(0.2 0.015 230);
+  --muted: oklch(0.43 0.016 230);
+  --subtle: oklch(0.52 0.014 230);
+  --primary: oklch(0.49 0.125 188);
+  --primary-bright: oklch(0.57 0.135 188);
+  --primary-fg: oklch(0.99 0.004 190);
+  --accent: oklch(0.58 0.145 72);
+  --accent-soft: oklch(0.945 0.032 188);
+  --success: oklch(0.54 0.155 155);
+  --warning: oklch(0.66 0.16 70);
+  --error: oklch(0.57 0.21 25);
+  --info: oklch(0.54 0.12 245);
+  --ring: oklch(0.55 0.135 188);
+  --radius: 0.375rem;
 
-  --syntax-kw: oklch(0.48 0.12 calc(var(--hue) - 17));
-  --syntax-type: oklch(0.42 0.08 280);
-  --syntax-str: oklch(0.46 0.1 150);
-  --syntax-num: oklch(0.5 0.13 calc(var(--hue) - 27));
-  --syntax-com: oklch(0.55 0.02 calc(var(--hue) + 8));
-  --syntax-fn: oklch(0.42 0.08 300);
-  --syntax-op: oklch(0.45 0.08 calc(var(--hue) - 22));
-  --syntax-inst: oklch(0.44 0.12 calc(var(--hue) - 42));
+  --signal-hi: oklch(0.54 0.135 188);
+  --signal-lo: oklch(0.52 0.016 230);
+  --signal-x: oklch(0.57 0.21 25);
+  --signal-z: oklch(0.66 0.16 70);
+  --grid-line: oklch(0.9 0.008 195);
+
+  --syntax-kw: oklch(0.47 0.125 188);
+  --syntax-type: oklch(0.44 0.1 250);
+  --syntax-str: oklch(0.53 0.14 72);
+  --syntax-num: oklch(0.56 0.15 58);
+  --syntax-com: oklch(0.52 0.015 230);
+  --syntax-fn: oklch(0.48 0.115 215);
+  --syntax-op: oklch(0.54 0.135 48);
+  --syntax-inst: oklch(0.46 0.15 150);
 }
 
 .dark {
   color-scheme: dark;
 
-  --bg: oklch(0.17 0.018 calc(var(--hue) - 7));
-  --surface: oklch(0.21 0.02 calc(var(--hue) - 7));
-  --surface-2: oklch(0.24 0.022 calc(var(--hue) - 7));
-  --surface-3: oklch(0.28 0.024 calc(var(--hue) - 10));
-  --panel: oklch(0.19 0.02 calc(var(--hue) - 7));
-  --border: oklch(0.32 0.025 calc(var(--hue) - 7));
-  --border-strong: oklch(0.4 0.03 calc(var(--hue) - 7));
-  --fg: oklch(0.94 0.015 calc(var(--hue) + 18));
-  --muted: oklch(0.7 0.02 calc(var(--hue) + 8));
-  --subtle: oklch(0.6 0.02 calc(var(--hue) + 3));
-  --primary: oklch(0.82 0.1 calc(var(--hue) + 10));
-  --primary-bright: oklch(0.88 0.08 calc(var(--hue) + 16));
-  --primary-fg: oklch(0.2 0.03 calc(var(--hue) - 7));
-  --accent: oklch(0.82 0.1 calc(var(--hue) + 10));
-  --accent-soft: oklch(0.3 0.04 calc(var(--hue) - 2));
-  --success: oklch(0.76 0.12 150);
-  --warning: oklch(0.82 0.12 70);
-  --error: oklch(0.7 0.16 25);
-  --info: oklch(0.72 0.06 260);
-  --ring: oklch(0.82 0.1 calc(var(--hue) + 10));
+  --bg: oklch(0.175 0.012 225);
+  --surface: oklch(0.218 0.014 225);
+  --surface-2: oklch(0.258 0.015 225);
+  --surface-3: oklch(0.305 0.017 225);
+  --panel: oklch(0.198 0.013 225);
+  --border: oklch(0.33 0.015 220);
+  --border-strong: oklch(0.46 0.018 220);
+  --fg: oklch(0.955 0.005 180);
+  --muted: oklch(0.76 0.012 215);
+  --subtle: oklch(0.66 0.012 215);
+  --primary: oklch(0.77 0.145 186);
+  --primary-bright: oklch(0.83 0.14 186);
+  --primary-fg: oklch(0.15 0.015 210);
+  --accent: oklch(0.82 0.145 78);
+  --accent-soft: oklch(0.29 0.04 188);
+  --success: oklch(0.76 0.16 155);
+  --warning: oklch(0.83 0.155 76);
+  --error: oklch(0.7 0.21 25);
+  --info: oklch(0.72 0.125 245);
+  --ring: oklch(0.79 0.145 186);
 
-  --syntax-kw: oklch(0.84 0.1 calc(var(--hue) + 8));
-  --syntax-type: oklch(0.78 0.08 290);
-  --syntax-str: oklch(0.8 0.1 150);
-  --syntax-num: oklch(0.82 0.12 calc(var(--hue) - 22));
-  --syntax-com: oklch(0.6 0.02 calc(var(--hue) + 8));
-  --syntax-fn: oklch(0.8 0.07 310);
-  --syntax-op: oklch(0.78 0.08 calc(var(--hue) - 12));
-  --syntax-inst: oklch(0.8 0.12 calc(var(--hue) - 37));
-}
+  --signal-hi: oklch(0.78 0.145 186);
+  --signal-lo: oklch(0.58 0.015 220);
+  --signal-x: oklch(0.7 0.21 25);
+  --signal-z: oklch(0.83 0.155 76);
+  --grid-line: oklch(0.29 0.012 220);
 
-:root[data-palette='amber'] {
-  --hue: 62;
-}
-
-:root[data-palette='cyan'] {
-  --hue: 200;
-}
-
-:root[data-palette='sky'] {
-  --hue: 240;
-}
-
-:root[data-palette='red'] {
-  --hue: 18;
-  --primary: oklch(0.5 0.2 25);
-  --primary-bright: oklch(0.55 0.21 22);
-  --accent: oklch(0.5 0.2 25);
-  --accent-soft: oklch(0.9 0.04 20);
-  --ring: oklch(0.55 0.21 22);
-  --syntax-kw: oklch(0.48 0.2 22);
-  --syntax-num: oklch(0.5 0.18 18);
-  --syntax-op: oklch(0.44 0.14 20);
-  --syntax-inst: oklch(0.46 0.18 15);
-}
-
-:root.dark[data-palette='red'] {
-  --primary: oklch(0.7 0.2 22);
-  --primary-bright: oklch(0.76 0.18 25);
-  --accent: oklch(0.7 0.2 22);
-  --accent-soft: oklch(0.3 0.07 18);
-  --ring: oklch(0.7 0.2 22);
-  --syntax-kw: oklch(0.78 0.18 22);
-  --syntax-num: oklch(0.76 0.16 18);
-  --syntax-op: oklch(0.74 0.12 20);
-  --syntax-inst: oklch(0.76 0.18 15);
-}
-
-:root[data-palette='violet'] {
-  --hue: 305;
-}
-
-:root[data-palette='orange'] {
-  --hue: 40;
-  --primary: oklch(0.6 0.19 52);
-  --primary-bright: oklch(0.65 0.2 48);
-  --accent: oklch(0.6 0.19 52);
-  --accent-soft: oklch(0.92 0.05 50);
-  --ring: oklch(0.65 0.2 48);
-  --syntax-kw: oklch(0.54 0.18 48);
-  --syntax-num: oklch(0.56 0.17 42);
-  --syntax-op: oklch(0.5 0.14 45);
-  --syntax-inst: oklch(0.52 0.16 38);
-}
-
-:root.dark[data-palette='orange'] {
-  --primary: oklch(0.76 0.18 52);
-  --primary-bright: oklch(0.82 0.16 55);
-  --accent: oklch(0.76 0.18 52);
-  --accent-soft: oklch(0.32 0.07 45);
-  --ring: oklch(0.76 0.18 52);
-  --syntax-kw: oklch(0.8 0.16 50);
-  --syntax-num: oklch(0.8 0.15 45);
-  --syntax-op: oklch(0.76 0.12 48);
-  --syntax-inst: oklch(0.78 0.16 40);
-}
-
-:root[data-palette='green'] {
-  --hue: 145;
-}
-
-:root[data-palette='yellow'] {
-  --hue: 98;
+  --syntax-kw: oklch(0.79 0.14 186);
+  --syntax-type: oklch(0.76 0.115 245);
+  --syntax-str: oklch(0.83 0.135 78);
+  --syntax-num: oklch(0.84 0.14 62);
+  --syntax-com: oklch(0.65 0.014 215);
+  --syntax-fn: oklch(0.78 0.115 215);
+  --syntax-op: oklch(0.81 0.13 52);
+  --syntax-inst: oklch(0.81 0.155 150);
 }
 
 @theme {
   --breakpoint-desk: 1100px;
-  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
   --color-bg: var(--bg);
@@ -185,66 +130,216 @@
   --color-info: var(--info);
   --color-ring: var(--ring);
 
+  --color-signal-hi: var(--signal-hi);
+  --color-signal-lo: var(--signal-lo);
+  --color-signal-x: var(--signal-x);
+  --color-signal-z: var(--signal-z);
+
   --radius-sm: calc(var(--radius) * 0.5);
   --radius-md: calc(var(--radius) * 0.75);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) * 1.4);
 }
 
+/*
+  Paletas del programador, idénticas a las del Toolbox. App.vue pone
+  data-programmer-palette en <html> (index.html lo hace antes, sin parpadeo).
+  "sandbox" no pisa nada: queda con los tokens de arriba.
+*/
+:root:is(
+  [data-programmer-palette='amber'],
+  [data-programmer-palette='sky'],
+  [data-programmer-palette='red'],
+  [data-programmer-palette='violet'],
+  [data-programmer-palette='orange'],
+  [data-programmer-palette='green'],
+  [data-programmer-palette='yellow']
+) {
+  --bg: oklch(0.94 0.014 calc(var(--programmer-hue) + 13));
+  --surface: oklch(0.97 0.012 calc(var(--programmer-hue) + 13));
+  --surface-2: oklch(0.93 0.015 calc(var(--programmer-hue) + 13));
+  --surface-3: oklch(0.89 0.018 calc(var(--programmer-hue) + 8));
+  --panel: oklch(0.97 0.012 calc(var(--programmer-hue) + 13));
+  --border: oklch(0.84 0.022 calc(var(--programmer-hue) + 8));
+  --border-strong: oklch(0.76 0.03 calc(var(--programmer-hue) + 3));
+  --fg: oklch(0.24 0.03 calc(var(--programmer-hue) - 7));
+  --muted: oklch(0.45 0.025 calc(var(--programmer-hue) - 7));
+  --subtle: oklch(0.52 0.02 calc(var(--programmer-hue) - 2));
+  --primary: oklch(0.52 0.1 calc(var(--programmer-hue) - 7));
+  --primary-bright: oklch(0.58 0.11 calc(var(--programmer-hue) - 10));
+  --primary-fg: oklch(0.97 0.012 calc(var(--programmer-hue) + 13));
+  --accent: oklch(0.52 0.1 calc(var(--programmer-hue) - 7));
+  --accent-soft: oklch(0.91 0.03 calc(var(--programmer-hue) + 13));
+  --ring: oklch(0.58 0.11 calc(var(--programmer-hue) - 10));
+  --syntax-kw: oklch(0.48 0.12 calc(var(--programmer-hue) - 17));
+  --syntax-num: oklch(0.5 0.13 calc(var(--programmer-hue) - 27));
+  --syntax-com: oklch(0.55 0.02 calc(var(--programmer-hue) + 8));
+  --syntax-op: oklch(0.45 0.08 calc(var(--programmer-hue) - 22));
+  --syntax-inst: oklch(0.44 0.12 calc(var(--programmer-hue) - 42));
+}
+
+:root.dark:is(
+  [data-programmer-palette='amber'],
+  [data-programmer-palette='sky'],
+  [data-programmer-palette='red'],
+  [data-programmer-palette='violet'],
+  [data-programmer-palette='orange'],
+  [data-programmer-palette='green'],
+  [data-programmer-palette='yellow']
+) {
+  --bg: oklch(0.17 0.018 calc(var(--programmer-hue) - 7));
+  --surface: oklch(0.21 0.02 calc(var(--programmer-hue) - 7));
+  --surface-2: oklch(0.24 0.022 calc(var(--programmer-hue) - 7));
+  --surface-3: oklch(0.28 0.024 calc(var(--programmer-hue) - 10));
+  --panel: oklch(0.19 0.02 calc(var(--programmer-hue) - 7));
+  --border: oklch(0.32 0.025 calc(var(--programmer-hue) - 7));
+  --border-strong: oklch(0.4 0.03 calc(var(--programmer-hue) - 7));
+  --fg: oklch(0.94 0.015 calc(var(--programmer-hue) + 18));
+  --muted: oklch(0.7 0.02 calc(var(--programmer-hue) + 8));
+  --subtle: oklch(0.6 0.02 calc(var(--programmer-hue) + 3));
+  --primary: oklch(0.82 0.1 calc(var(--programmer-hue) + 10));
+  --primary-bright: oklch(0.88 0.08 calc(var(--programmer-hue) + 16));
+  --primary-fg: oklch(0.2 0.03 calc(var(--programmer-hue) - 7));
+  --accent: oklch(0.82 0.1 calc(var(--programmer-hue) + 10));
+  --accent-soft: oklch(0.3 0.04 calc(var(--programmer-hue) - 2));
+  --ring: oklch(0.82 0.1 calc(var(--programmer-hue) + 10));
+  --syntax-kw: oklch(0.84 0.1 calc(var(--programmer-hue) + 8));
+  --syntax-num: oklch(0.82 0.12 calc(var(--programmer-hue) - 22));
+  --syntax-com: oklch(0.6 0.02 calc(var(--programmer-hue) + 8));
+  --syntax-op: oklch(0.78 0.08 calc(var(--programmer-hue) - 12));
+  --syntax-inst: oklch(0.8 0.12 calc(var(--programmer-hue) - 37));
+}
+
+:root[data-programmer-palette='amber'] { --programmer-hue: 62; }
+:root[data-programmer-palette='sky'] { --programmer-hue: 240; }
+:root[data-programmer-palette='red'] { --programmer-hue: 18; }
+:root[data-programmer-palette='violet'] { --programmer-hue: 305; }
+:root[data-programmer-palette='orange'] { --programmer-hue: 40; }
+:root[data-programmer-palette='green'] { --programmer-hue: 145; }
+:root[data-programmer-palette='yellow'] { --programmer-hue: 98; }
+
+@keyframes modal-nudge {
+  0%, 100% { transform: scale(1); }
+  40% { transform: scale(1.03); }
+}
+
+.modal-nudge { animation: modal-nudge 220ms ease-out; }
+
 @layer base {
   html {
     @apply antialiased;
-    font-size: 16px;
-    height: 100%;
-    overflow: hidden;
   }
 
-  html.theme-transition,
-  html.theme-transition *,
-  html.theme-transition *::before,
-  html.theme-transition *::after {
-    transition:
-      background-color 0.25s ease,
-      color 0.25s ease,
-      border-color 0.25s ease,
-      fill 0.25s ease,
-      stroke 0.25s ease !important;
+  /* Idioma y tema cambian con una sola captura del root (View Transitions). */
+  @media (prefers-reduced-motion: no-preference) {
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+      animation-duration: 0.22s;
+      animation-timing-function: ease;
+    }
   }
 
   body {
-    @apply h-full overflow-hidden bg-bg font-sans text-base text-fg;
+    @apply min-h-dvh bg-bg font-sans text-base leading-normal text-fg;
   }
 
-  #app {
-    height: 100dvh;
-    overflow: hidden;
+  a {
+    @apply text-primary underline-offset-2 hover:underline;
   }
 
-  @media (max-width: 1099px) {
-    html,
-    body {
-      height: auto;
-      overflow: auto;
-    }
-
-    #app {
-      height: auto;
-      min-height: 100dvh;
-      overflow: visible;
-    }
+  :where(a:any-link, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
   }
 }
 
-@keyframes modal-nudge {
-  0%,
-  100% {
-    transform: scale(1);
-  }
-  40% {
-    transform: scale(1.03);
+/* Oculto salvo con foco (el "saltar al contenido" del header). */
+.skip-link:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.skip-link:focus-visible {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  border-radius: var(--radius);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--fg);
+  padding: 0.5rem 0.875rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+@media (forced-colors: active) {
+  :where(a:any-link, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
   }
 }
 
-.modal-nudge {
-  animation: modal-nudge 220ms ease-out;
+/* Pestañas del editor que se reordenan arrastrando: cursor fijo y marcador de destino. */
+:root.tab-drag-active,
+:root.tab-drag-active * {
+  cursor: grabbing !important;
+  -webkit-user-select: none !important;
+  user-select: none !important;
+}
+
+.editor-tablist {
+  scrollbar-width: none;
+}
+
+.editor-tablist::-webkit-scrollbar {
+  display: none;
+}
+
+.editor-tablist[data-drop]::before,
+.editor-tablist[data-drop]::after {
+  content: '';
+  position: fixed;
+  pointer-events: none;
+  z-index: 40;
+}
+
+.editor-tablist[data-drop]::after {
+  left: var(--drop-x, 0px);
+  top: var(--drop-y, 0px);
+  width: var(--drop-marker-size, 2px);
+  height: var(--drop-h, 24px);
+  border-radius: 9999px;
+  background: var(--drop-marker-color, var(--primary));
+  transform: translateX(-50%);
+}
+
+.editor-tablist[data-drop]::before {
+  left: var(--drop-x, 0px);
+  top: calc(var(--drop-y, 0px) - 3px);
+  width: var(--drop-ring-size, 6px);
+  height: var(--drop-ring-size, 6px);
+  border-radius: 9999px;
+  border: 2px solid var(--drop-marker-color, var(--primary));
+  background: var(--surface);
+  transform: translateX(-50%);
+}
+
+@media (forced-colors: active) {
+  .editor-tablist[data-drop]::after {
+    background: Highlight;
+  }
+
+  .editor-tablist[data-drop]::before {
+    border-color: Highlight;
+    background: Canvas;
+  }
 }

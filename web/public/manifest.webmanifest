@@ -1,12 +1,12 @@
 {
   "name": "Lattice iCE40 FPGA Web Flasher",
   "short_name": "Lattice Flasher",
-  "description": "Sintetizar Verilog para iCE40 y grabar la placa desde el navegador, sin instalar toolchain.",
+  "description": "Editá, compilá y grabá placas Lattice iCE40 desde el navegador, sin instalar toolchain e incluso sin conexión.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#0b0f14",
-  "theme_color": "#0b0f14",
+  "background_color": "#0b1117",
+  "theme_color": "#0f3d3e",
   "icons": [
     {
       "src": "./favicon.svg",

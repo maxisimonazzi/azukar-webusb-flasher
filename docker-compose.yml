@@ -1,22 +1,29 @@
-# Un compose, un servicio: la SPA con nginx. La síntesis corre en el navegador (YoWASP/WASM).
-#   copy .env.example .env
-#   docker compose up --build -d
-#
-# Proyecto Docker: lattice-yowasp-* (no pisa lattice-webusb-flasher-* en :8080).
-# Para el VPS se le suma el overlay docker-compose.edge.yml (ver docs/vps-https.md).
-
-name: lattice-yowasp
+# El grabador servido por nginx en http://127.0.0.1:${WEB_PORT}, en tu PC o en el VPS.
+# En el VPS, el Caddy central pone el HTTPS y le pasa los pedidos de su subdominio.
+#   cp .env.example .env
+#   docker compose up -d --build
+name: grabador-lattice
 
 services:
   web:
     build:
-      context: .
-      dockerfile: web/Dockerfile
+      context: ./web
       args:
-        VITE_ALLOWED_IMPORT_EXTENSIONS: ${ALLOWED_IMPORT_EXTENSIONS:-v,pcf,txt,hex}
-        BASE_PATH: ${BASE_PATH-}
-    environment:
-      TZ: ${TZ:-America/Argentina/Buenos_Aires}
+        BASE_PATH: ${BASE_PATH:-}
+    image: local/grabador-lattice
     restart: unless-stopped
     ports:
-      - "${WEB_PORT:-9090}:80"
+      - "127.0.0.1:${WEB_PORT:-8083}:80"
+    environment:
+      TZ: ${TZ:-America/Argentina/Buenos_Aires}
+    security_opt: ["no-new-privileges:true"]
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
