@@ -19,7 +19,7 @@ This document details all third-party open-source software, fonts, toolchains, h
 | **Alhambra II (`pins.pcf`)** | Juan González (*Obijuan*), Jesús Arroyo Torrens, FPGAwars | **GPL-2.0** | Pin constraints definition for Alhambra II board. |
 | **EDU-CIAA-FPGA (`pins.pcf`)** | Proyecto CIAA / ACSE / INTI | **GPL-2.0** | Pin constraints definition for EDU-CIAA-FPGA board. |
 | **Azukar v2 (`pins.pcf`)** | Maximiliano Martín Simonazzi | **CERN-OHL-P v2** | Pin constraints definition for Azukar v2 board. |
-| **Inter Font** | Rasmus Andersson | **OFL-1.1** | UI sans-serif typography (`@fontsource/inter`). |
+| **IBM Plex Sans** | IBM Corp. | **OFL-1.1** | UI sans-serif typography (`@fontsource/ibm-plex-sans`). |
 | **JetBrains Mono** | JetBrains | **OFL-1.1** | Monospace typography for Verilog editor and logs (`@fontsource/jetbrains-mono`). |
 | **CodeMirror 6** | Marijn Haverbeke & contributors | **MIT** | Web code editor, syntax highlighting, autocompletion, and linter. |
 | **Vue.js 3** | Evan You & contributors | **MIT** | Reactive frontend UI framework. |
@@ -33,7 +33,7 @@ This document details all third-party open-source software, fonts, toolchains, h
 
 ## IceStorm `iceprog.c` (ISC License)
 
-The WebUSB flashing implementation in `web/src/fpga/` is a direct TypeScript port of `iceprog.c` from **Project IceStorm** (YosysHQ).
+The WebUSB flashing implementation in `web/src/programmer/fpga/` is a direct TypeScript port of `iceprog.c` from **Project IceStorm** (YosysHQ).
 Source: [https://github.com/YosysHQ/icestorm/blob/master/iceprog/iceprog.c](https://github.com/YosysHQ/icestorm/blob/master/iceprog/iceprog.c)
 
 ```text
@@ -73,7 +73,7 @@ Special thanks and acknowledgement to **Juan González-Gómez (*Obijuan*)** for 
 ## Fonts (SIL Open Font License 1.1)
 
 Font license texts are available at `web/public/fonts/`:
-- **Inter**: `web/public/fonts/OFL-Inter.txt` (Rasmus Andersson)
+- **IBM Plex Sans**: `web/public/fonts/OFL-IBMPlexSans.txt` (IBM Corp.)
 - **JetBrains Mono**: `web/public/fonts/OFL-JetBrainsMono.txt` (JetBrains)
 
 ---

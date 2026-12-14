@@ -1,10 +1,16 @@
+/**
+ * Tema del shell standalone. En Azukar Toolbox este archivo es el tema global
+ * del sitio; `programmer/prefs/theme.ts` lo reexporta tal cual, así que tiene
+ * que exponer los mismos nombres. Acá se guarda como `lattice.theme`, la clave
+ * de siempre del grabador.
+ */
 import { ref } from 'vue'
 
-import { readLocal, writeLocal } from '@/lib/storage'
+import { readLocal, writeLocal } from '@programmer/lib/storage'
+import type { AppTheme } from '@programmer/prefs/types'
+import { THEME_KEY } from '@programmer/prefs/types'
 
-import type { AppTheme } from './types'
-import { THEME_KEY } from './types'
-
+/** Tema reactivo para lo que tiene que volver a montarse (CodeMirror). */
 export const themeRef = ref<AppTheme>('dark')
 
 export function readStoredTheme(): AppTheme | null {
@@ -12,6 +18,7 @@ export function readStoredTheme(): AppTheme | null {
   return value === 'light' || value === 'dark' ? value : null
 }
 
+/** Primera visita: oscuro. Lo guardado gana. */
 export function resolveTheme(): AppTheme {
   return readStoredTheme() ?? 'dark'
 }
@@ -25,17 +32,36 @@ export function writeTheme(theme: AppTheme): void {
   writeLocal(THEME_KEY, theme)
 }
 
-export function beginThemeTransition(): void {
-  const root = document.documentElement
-  root.classList.add('theme-transition')
-  window.setTimeout(() => {
-    root.classList.remove('theme-transition')
-  }, 280)
-}
-
-export function setThemePreference(theme: AppTheme): void {
+export async function setThemePreference(theme: AppTheme): Promise<void> {
   writeTheme(theme)
   applyTheme(theme)
+}
+
+/**
+ * Una sola captura del root con View Transitions en vez de transiciones por
+ * nodo, igual que en Azukar Toolbox. Sin la API, un fundido corto.
+ */
+export async function setThemePreferenceWithTransition(theme: AppTheme): Promise<void> {
+  const update = () => {
+    writeTheme(theme)
+    applyTheme(theme)
+  }
+  const doc = document as Document & {
+    startViewTransition?: (callback: () => void) => { finished: Promise<void> }
+  }
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+  if (typeof doc.startViewTransition === 'function' && !reduceMotion) {
+    await doc.startViewTransition(update).finished
+    return
+  }
+  update()
+  if (!reduceMotion) {
+    await document.documentElement.animate([{ opacity: 0.86 }, { opacity: 1 }], {
+      duration: 160,
+      easing: 'ease-out',
+    }).finished
+  }
 }
 
 export function initTheme(): AppTheme {

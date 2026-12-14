@@ -4,23 +4,29 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="manifest" href="/manifest.webmanifest" />
-    <meta name="theme-color" content="#0b0f14" />
+    <meta name="theme-color" content="#0f3d3e" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Editá, compilá y grabá placas Lattice iCE40 desde el navegador, sin instalar toolchain e incluso sin conexión."
+    />
     <title>Lattice iCE40 FPGA Web Flasher</title>
+    <!-- Tema, paleta e idioma antes de que arranque Vue, para que no parpadee. -->
     <script>
       (function () {
         try {
           var t = localStorage.getItem('lattice.theme') || localStorage.getItem('azukar.theme')
           if (t !== 'light' && t !== 'dark') t = 'dark'
           if (t === 'dark') document.documentElement.classList.add('dark')
-          var palettes = ['amber', 'cyan', 'sky', 'red', 'violet', 'orange', 'green', 'yellow']
+          var palettes = ['sandbox', 'amber', 'sky', 'red', 'violet', 'orange', 'green', 'yellow']
           var p = localStorage.getItem('lattice.palette') || localStorage.getItem('azukar.palette')
-          if (palettes.indexOf(p) === -1) p = 'amber'
-          document.documentElement.setAttribute('data-palette', p)
+          if (palettes.indexOf(p) === -1) p = 'sandbox'
+          document.documentElement.setAttribute('data-programmer-palette', p)
           var l = localStorage.getItem('lattice.locale') || localStorage.getItem('azukar.locale')
           if (l === 'en' || l === 'es') document.documentElement.lang = l
         } catch (e) {
           document.documentElement.classList.add('dark')
+          document.documentElement.setAttribute('data-programmer-palette', 'sandbox')
         }
       })()
     </script>

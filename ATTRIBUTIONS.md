@@ -19,7 +19,7 @@ Este documento detalla todas las herramientas de software libre, bibliotecas, ti
 | **Alhambra II (`pins.pcf`)** | Juan González (*Obijuan*), Jesús Arroyo Torrens, FPGAwars | **GPL-2.0** | Archivo de restricciones y asignación de pines de la placa Alhambra II. |
 | **EDU-CIAA-FPGA (`pins.pcf`)** | Proyecto CIAA / ACSE / INTI | **GPL-2.0** | Archivo de restricciones y asignación de pines de la placa EDU-CIAA-FPGA. |
 | **Azukar v2 (`pins.pcf`)** | Maximiliano Martín Simonazzi | **CERN-OHL-P v2** | Archivo de restricciones y mapa de pines de la placa Azukar v2. |
-| **Inter Font** | Rasmus Andersson | **OFL-1.1** | Tipografía de interfaz (`@fontsource/inter`). |
+| **IBM Plex Sans** | IBM Corp. | **OFL-1.1** | Tipografía de interfaz (`@fontsource/ibm-plex-sans`). |
 | **JetBrains Mono** | JetBrains | **OFL-1.1** | Tipografía monoespaciada para el editor Verilog y consolas (`@fontsource/jetbrains-mono`). |
 | **CodeMirror 6** | Marijn Haverbeke y colaboradores | **MIT** | Componentes del editor de código, resaltado de sintaxis, autocompletado y linter. |
 | **Vue.js 3** | Evan You y colaboradores | **MIT** | Framework reactivo de frontend. |
@@ -70,7 +70,7 @@ Se agradece y reconoce especialmente la labor pionera de **Juan González-Gómez
 
 ### Jesús Arias — `iceram.c`
 - **Referencia**: Secuencia de inicialización en modo bitbang asíncrono y temporización para programación directa en la SRAM volátil de chips Lattice iCE40.
-- **Implementación derivada**: Lógica de respaldo (*fallback*) y modos de reloj en `web/src/fpga/mpsse.ts`.
+- **Implementación derivada**: Lógica de respaldo (*fallback*) y modos de reloj en `web/src/programmer/fpga/mpsse.ts`.
 
 ---
 
@@ -87,17 +87,17 @@ Las herramientas de síntesis, place & route y empaquetado corren completamente 
 
 ## 5. Especificaciones de Placas y Pines (`.pcf`)
 
-- **Alhambra II** (`boards/alhambra-ii/pins.pcf`): Diseñado por Juan González (*Obijuan*) y Jesús Arroyo Torrens para FPGAwars. Licencia: **GPL-2.0**.
-- **EDU-CIAA-FPGA** (`boards/edu-ciaa-fpga/pins.pcf`): Diseñado por el equipo del Proyecto CIAA / ACSE / INTI. Licencia: **GPL-2.0**.
-- **Azukar v2** (`boards/azukar-v2/pins.pcf`): Diseñado por Maximiliano Martín Simonazzi. Licencia: **CERN-OHL-P v2**.
+- **Alhambra II** (`web/src/programmer/boards/alhambra-ii/pins.pcf`): Diseñado por Juan González (*Obijuan*) y Jesús Arroyo Torrens para FPGAwars. Licencia: **GPL-2.0**.
+- **EDU-CIAA-FPGA** (`web/src/programmer/boards/edu-ciaa-fpga/pins.pcf`): Diseñado por el equipo del Proyecto CIAA / ACSE / INTI. Licencia: **GPL-2.0**.
+- **Azukar v2** (`web/src/programmer/boards/azukar-v2/pins.pcf`): Diseñado por Maximiliano Martín Simonazzi. Licencia: **CERN-OHL-P v2**.
 
 ---
 
 ## 6. Tipografías (SIL Open Font License 1.1)
 
-### Inter Font
-- **Autor**: Rasmus Andersson ([https://rsms.me/inter/](https://rsms.me/inter/))
-- **Licencia**: SIL Open Font License 1.1 (`web/public/fonts/OFL-Inter.txt`).
+### IBM Plex Sans
+- **Autor**: IBM Corp. ([https://github.com/IBM/plex](https://github.com/IBM/plex))
+- **Licencia**: SIL Open Font License 1.1 (`web/public/fonts/OFL-IBMPlexSans.txt`).
 
 ### JetBrains Mono
 - **Autor**: JetBrains ([https://www.jetbrains.com/lp/mono/](https://www.jetbrains.com/lp/mono/))
