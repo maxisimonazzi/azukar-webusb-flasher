@@ -18,7 +18,7 @@ Al elegir una placa, su `pins.pcf` de ejemplo se carga como archivo. Cambiale lo
 - **+** crea un `.v` nuevo (en el árbol o junto a las pestañas).
 - Un click en el árbol abre el archivo. **Doble click** (árbol o pestaña) cambia el nombre.
 - **×** en la pestaña la cierra pero el archivo sigue en el árbol. **×** en el árbol borra el archivo (tiene que quedar al menos uno).
-- El **ícono de carpeta** abre la biblioteca de 25 ejemplos de Azukar v2, agrega uno o varios archivos permitidos (también un zip exportado), abre una carpeta del disco o crea un proyecto en blanco.
+- El **ícono de carpeta** abre la biblioteca de 26 ejemplos de Azukar v2, agrega uno o varios archivos permitidos (también un zip exportado), abre una carpeta del disco o crea un proyecto en blanco.
 - **Abrir archivo/s** agrega al proyecto actual. **Abrir carpeta**, **Ejemplos** y **Proyecto en blanco** reemplazan lo que está abierto.
 - **Exportar proyecto** baja un zip con los `.v`, el `.pcf`, los `.txt` y demás archivos admitidos. No se guarda en el servidor.
 - El proyecto **no** se guarda solo: vive en esta pestaña y se pierde si la recargás o la cerrás. Para conservarlo, mirá **Guardar el trabajo** más abajo.
@@ -137,4 +137,4 @@ Eso se guarda en `localStorage` de **este** navegador. En otra PC no está. El �
 
 ## Biblioteca de ejemplos
 
-Los 25 ejemplos de Azukar v2 avanzan desde valores fijos, compuertas, sumadores y memorias hasta contadores, PWM, antirrebote, máquinas de estados, UART, contador BCD, dos relojes (12 y 100 MHz) y PLL. Cada uno trae el Verilog y una copia editable de `pins.pcf` lista para compilar. El laboratorio completo conserva el proyecto combinado que antes era el starter; su posición puede cambiar sin desacomodar nombres ni comentarios.
+Los 26 ejemplos de Azukar v2 avanzan desde valores fijos, compuertas, sumadores y memorias hasta contadores, PWM, antirrebote, máquinas de estados, UART, contador BCD, dos relojes (12 y 100 MHz) y PLL. El último es una prueba de ocupación: con dos números elegís cuánta lógica y cuánta memoria usa, compilás para ver hasta dónde entra en el chip y, al grabarlo, los LED muestran si todos los bloques funcionan. Los comentarios del archivo explican qué cambiar, los botones y cómo funciona. Cada uno trae el Verilog y una copia editable de `pins.pcf` lista para compilar. El laboratorio completo conserva el proyecto combinado que antes era el starter; su posición puede cambiar sin desacomodar nombres ni comentarios.

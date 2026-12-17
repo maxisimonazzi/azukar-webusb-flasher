@@ -37,6 +37,7 @@ const EXPECTED_IDS = [
   'complete-lab',
   'bcd-counter',
   'pll-48mhz',
+  'occupancy-test',
 ]
 
 test('Azukar library derives its visible order from the array position', () => {
@@ -137,6 +138,26 @@ test('the BCD counter chains one parameterized counter and the PLL example multi
   assert.match(pllModule, /SB_PLL40_CORE/)
   // 12 MHz * (DIVF + 1) / ((DIVR + 1) * 2^DIVQ) = 12 * 64 / 16 = 48 MHz
   assert.match(pllModule, /\.DIVR\(4'd0\),\s*\.DIVF\(7'd63\),\s*\.DIVQ\(3'd4\)/)
+})
+
+test('the occupancy test is board-only and sized by two parameters', () => {
+  const example = AZUKAR_EXAMPLES.find((item) => item.id === 'occupancy-test')
+  assert.ok(example)
+  assert.equal(example.boardOnly, true)
+  assert.deepEqual(example.files.map((file) => file.name), ['top_module.v'])
+  const source = example.files[0]?.content ?? ''
+  // Los valores de fábrica entran en lo que Lattice garantiza para la HX4K.
+  assert.match(source, /parameter integer BLOQUES_LOGICA = 50\b/)
+  assert.match(source, /parameter integer BLOQUES_RAM {4}= 20\b/)
+  // Con 0 bloques el vector de fallas sigue existiendo (bit 0 fijo en cero).
+  assert.match(source, /wire \[BLOQUES_LOGICA:0\] falla_logica;/)
+  assert.match(source, /wire \[BLOQUES_RAM:0\] falla_ram;/)
+  // BTN1 vuelve a poner en cero los contadores, no solo el error.
+  assert.match(source, /if \(borrar\) begin\s+sube <= 16'd0;\s+baja <= 16'd0;/)
+  for (const section of ['QUÉ PODÉS CAMBIAR', 'CÓMO SE USA', 'CÓMO FUNCIONA']) {
+    assert.match(source, new RegExp(`// ${section}`), section)
+  }
+  assert.equal(AZUKAR_EXAMPLES.filter((item) => item.boardOnly).map((item) => item.id).join(), 'occupancy-test')
 })
 
 test('the former Azukar starter is now the complete-lab library example', () => {

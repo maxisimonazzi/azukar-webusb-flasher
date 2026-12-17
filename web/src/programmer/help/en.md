@@ -18,7 +18,7 @@ Picking a board loads its example `pins.pcf` as a file. Rename the signals, add 
 - **+** creates a new `.v` (tree or tab bar).
 - Click a file in the tree to open it. **Double-click** (tree or tab) to rename.
 - **×** on a tab closes it; the file stays in the tree. **×** in the tree deletes the file (at least one must remain).
-- The **folder icon** opens the 25-example Azukar v2 library, adds one or more allowed files (including an exported zip), opens a disk folder, or creates a blank project.
+- The **folder icon** opens the 26-example Azukar v2 library, adds one or more allowed files (including an exported zip), opens a disk folder, or creates a blank project.
 - **Open file(s)** adds to the current project. **Open folder**, **Examples**, and **Blank project** replace what is currently open.
 - **Export project** downloads a zip with the `.v`, `.pcf`, `.txt`, and other allowed files. Nothing is stored on a server.
 - The project is **not** saved automatically: it lives in this tab and is lost if you reload or close it. To keep it, see **Saving your work** below.
@@ -137,4 +137,4 @@ It is stored in `localStorage` on **this** browser. Another computer will not ha
 
 ## Example library
 
-The 25 Azukar v2 examples progress from fixed values, gates, adders, and memory through counters, PWM, debouncing, state machines, UART, a BCD counter, two clocks (12 and 100 MHz), and the PLL. Each ships with Verilog and an editable copy of `pins.pcf` ready to compile. The complete lab preserves the combined project that used to be the starter; its position may change without making names or comments stale.
+The 26 Azukar v2 examples progress from fixed values, gates, adders, and memory through counters, PWM, debouncing, state machines, UART, a BCD counter, two clocks (12 and 100 MHz), and the PLL. The last one is an occupancy test: two numbers set how much logic and memory it uses, you compile to see how far the chip goes and, once programmed, the LEDs show whether every block works. The comments in the file explain what to change, the buttons, and how it works. Each ships with Verilog and an editable copy of `pins.pcf` ready to compile. The complete lab preserves the combined project that used to be the starter; its position may change without making names or comments stale.

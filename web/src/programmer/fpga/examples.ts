@@ -1,6 +1,7 @@
 import type { FpgaFile } from './files.ts'
 import { UART_TX_VERILOG, MOD_COUNTER_VERILOG, CLOCK_X4_VERILOG } from './exampleModules.ts'
 import { DFF_CHAIN_FILES } from './dffChain.ts'
+import { OCCUPANCY_TEST } from './occupancyTest.ts'
 import { BLINKY_TOP } from './starter.ts'
 
 export type FpgaExample = {
@@ -9,6 +10,8 @@ export type FpgaExample = {
   titleKey: string
   files: FpgaFile[]
   clocks: string[]
+  /** Prueba del chip físico: el Simulador y el gemelo digital no la cargan. */
+  boardOnly?: boolean
 }
 
 type FpgaExampleDefinition = Omit<FpgaExample, 'order'>
@@ -16,7 +19,7 @@ type FpgaExampleDefinition = Omit<FpgaExample, 'order'>
 function verilogExample(
   id: string,
   content: string,
-  options: { extraFiles?: FpgaFile[]; clocks?: string[] } = {},
+  options: { extraFiles?: FpgaFile[]; clocks?: string[]; boardOnly?: boolean } = {},
 ): FpgaExampleDefinition {
   return {
     id,
@@ -26,6 +29,7 @@ function verilogExample(
       ...(options.extraFiles ?? []),
     ],
     clocks: [...(options.clocks ?? [])],
+    ...(options.boardOnly ? { boardOnly: true } : {}),
   }
 }
 
@@ -1002,6 +1006,7 @@ const EXAMPLE_DEFINITIONS: FpgaExampleDefinition[] = [
     extraFiles: [{ name: 'clock_x4.v', content: CLOCK_X4_VERILOG, open: true }],
     clocks: ['CLK12'],
   }),
+  verilogExample('occupancy-test', OCCUPANCY_TEST, { clocks: ['CLK12'], boardOnly: true }),
 ]
 
 /** The displayed number is always the current one-based array position. */
