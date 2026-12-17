@@ -129,7 +129,8 @@
       "complete-lab": "Complete Azukar lab",
       "dff-chain": "Chain of four D flip-flops",
       "bcd-counter": "Two-digit BCD counter",
-      "pll-48mhz": "PLL: 12 to 48 MHz"
+      "pll-48mhz": "PLL: 12 to 48 MHz",
+      "occupancy-test": "Occupancy test: logic and memory"
     }
   },
   "fpga": {
