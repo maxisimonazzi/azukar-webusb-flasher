@@ -43,10 +43,17 @@ export type CheckJob = {
 export type CompileTree = { [name: string]: CompileTree | string | Uint8Array }
 
 function fail(
-  code: 'COMPILE_TOO_LARGE' | 'COMPILE_BAD_INPUT' | 'COMPILE_NO_PCF' | 'COMPILE_MANY_PCF',
+  code:
+    | 'COMPILE_TOO_LARGE'
+    | 'COMPILE_BAD_INPUT'
+    | 'COMPILE_NO_VERILOG'
+    | 'COMPILE_NO_PCF'
+    | 'COMPILE_MANY_PCF',
 ): never {
   throw new Error(code)
 }
+
+const isVerilogName = (name: string) => name.toLowerCase().endsWith('.v')
 
 export function buildCompileJob(
   files: CompileFile[],
@@ -56,7 +63,9 @@ export function buildCompileJob(
   const topName = top.trim()
   if (!FPGA_IDENT_RE.test(topName)) fail('COMPILE_BAD_INPUT')
   if (!TOKEN_RE.test(board.device) || !TOKEN_RE.test(board.package)) fail('COMPILE_BAD_INPUT')
-  if (!files.length || files.length > MAX_FILES) fail('COMPILE_TOO_LARGE')
+  if (files.length > MAX_FILES) fail('COMPILE_TOO_LARGE')
+  // Antes que el PCF: en un proyecto vacío falta el .v, no el constraint file.
+  if (!files.some((f) => isVerilogName(f.name))) fail('COMPILE_NO_VERILOG')
 
   const pick = pickPcfFile(files)
   if (pick.kind === 'many') fail('COMPILE_MANY_PCF')
@@ -79,12 +88,11 @@ export function buildCompileJob(
     seen.add(file.name)
     total += file.content.length
     if (total > MAX_CHARS) fail('COMPILE_TOO_LARGE')
-    if (file.name.toLowerCase().endsWith('.v')) {
+    if (isVerilogName(file.name)) {
       names.push(file.name)
     }
     tree[file.name] = file.content
   }
-  if (!names.length) fail('COMPILE_BAD_INPUT')
 
   return {
     yosysArgs: ['-Q', '-p', `synth_ice40 -top ${topName} -json out.json`, ...names],
@@ -115,7 +123,8 @@ export function buildCompileJob(
 export function buildCheckJob(files: CompileFile[], top: string): CheckJob {
   const topName = top.trim()
   if (!FPGA_IDENT_RE.test(topName)) fail('COMPILE_BAD_INPUT')
-  if (!files.length || files.length > MAX_FILES) fail('COMPILE_TOO_LARGE')
+  if (files.length > MAX_FILES) fail('COMPILE_TOO_LARGE')
+  if (!files.some((f) => isVerilogName(f.name))) fail('COMPILE_NO_VERILOG')
 
   const names: string[] = []
   const tree: Record<string, string> = {}
@@ -126,7 +135,7 @@ export function buildCheckJob(files: CompileFile[], top: string): CheckJob {
     total += file.content.length
     if (total > MAX_CHARS) fail('COMPILE_TOO_LARGE')
     tree[file.name] = file.content
-    if (file.name.toLowerCase().endsWith('.v')) names.push(file.name)
+    if (isVerilogName(file.name)) names.push(file.name)
   }
   if (!names.length) fail('COMPILE_BAD_INPUT')
 

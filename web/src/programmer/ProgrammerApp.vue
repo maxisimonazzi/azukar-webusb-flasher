@@ -963,6 +963,7 @@ type CompileFailCode =
   | 'COMPILE_BUSY'
   | 'COMPILE_TOO_LARGE'
   | 'COMPILE_BAD_INPUT'
+  | 'COMPILE_NO_VERILOG'
   | 'COMPILE_NO_PCF'
   | 'COMPILE_MANY_PCF'
   | 'COMPILE_WORKER'
@@ -973,6 +974,7 @@ function isCompileFailCode(msg: string): msg is CompileFailCode {
     msg === 'COMPILE_BUSY' ||
     msg === 'COMPILE_TOO_LARGE' ||
     msg === 'COMPILE_BAD_INPUT' ||
+    msg === 'COMPILE_NO_VERILOG' ||
     msg === 'COMPILE_NO_PCF' ||
     msg === 'COMPILE_MANY_PCF' ||
     msg === 'COMPILE_WORKER'
@@ -993,6 +995,8 @@ function compileErrorMessage(err: unknown): string {
       return t('fpga.compileTooLarge')
     case 'COMPILE_BAD_INPUT':
       return t('fpga.compileBadInput')
+    case 'COMPILE_NO_VERILOG':
+      return t('fpga.compileNoVerilog')
     case 'COMPILE_NO_PCF':
       return t('fpga.compileNoPcf', { name: PROJECT_PCF })
     case 'COMPILE_MANY_PCF':
