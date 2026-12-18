@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 
 import {
+  buildCheckJob,
   buildCompileJob,
   extractTreeFile,
   MAX_FILE_CHARS,
@@ -48,6 +49,16 @@ test('buildCompileJob writes Verilog, PCF and the same argv as the container', (
   assert.deepEqual(job.icepackArgs, ['out.asc', 'out.bin'])
   assert.equal(job.files['pins.pcf'], PCF)
   assert.match(job.files['top_module.v'] ?? '', /module top_module/)
+})
+
+test('an empty project says there is no Verilog, not that it is too large', () => {
+  assert.throws(() => buildCompileJob([], 'top', board), { message: 'COMPILE_NO_VERILOG' })
+  assert.throws(() => buildCheckJob([], 'top'), { message: 'COMPILE_NO_VERILOG' })
+})
+
+test('a project with only a .pcf says there is no Verilog', () => {
+  assert.throws(() => buildCompileJob([pcfFile], 'top', board), { message: 'COMPILE_NO_VERILOG' })
+  assert.throws(() => buildCheckJob([pcfFile], 'top'), { message: 'COMPILE_NO_VERILOG' })
 })
 
 test('buildCompileJob rejects a project without a .pcf', () => {

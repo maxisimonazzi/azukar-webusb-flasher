@@ -250,6 +250,7 @@
     "compileBusy": "A compilation is already running.",
     "compileTooLarge": "The Verilog is too large.",
     "compileBadInput": "The top name, a .v file, or the PCF is not valid.",
+    "compileNoVerilog": "The project has no .v file to compile. Create one with + or open an example.",
     "compileNoPcf": "This project has no .pcf. nextpnr needs one to know which pin each signal goes to.",
     "compileManyPcf": "There is more than one .pcf in the project. Keep a single one to compile.",
     "pcfNoneTitle": "The project has no .pcf",
